@@ -2,26 +2,20 @@ import { useState, useRef } from 'react';
 import { AudioStreamPlayer } from '../utils/audioUtils';
 
 interface SettingsPanelProps {
-  googleClientId: string;
-  setGoogleClientId: (val: string) => void;
   geminiApiKey: string;
   setGeminiApiKey: (val: string) => void;
   geminiModel: string;
   setGeminiModel: (val: string) => void;
   geminiVoice: string;
   setGeminiVoice: (val: string) => void;
-  docId: string;
-  setDocId: (val: string) => void;
   theme: string;
   setTheme: (val: string) => void;
 }
 
 export default function SettingsPanel({
-  googleClientId, setGoogleClientId,
   geminiApiKey, setGeminiApiKey,
   geminiModel, setGeminiModel,
   geminiVoice, setGeminiVoice,
-  docId, setDocId,
   theme, setTheme
 }: SettingsPanelProps) {
 
@@ -223,49 +217,9 @@ export default function SettingsPanel({
         </p>
       </div>
 
-      <div className="form-group">
-        <label className="form-label" htmlFor="docId">
-          Google Docs ドキュメントID
-        </label>
-        <input 
-          id="docId"
-          className="form-input" 
-          type="text" 
-          placeholder="例: 1BxiMvs0XRY..."
-          value={docId}
-          onChange={(e) => setDocId(e.target.value)}
-        />
-        <p style={{ fontSize: '0.75rem', color: 'var(--text-tertiary)', marginTop: '0.5rem' }}>
-          Google DocsのURLのID部分です: https://docs.google.com/document/d/&lt;b&gt;[DOC_ID]&lt;/b&gt;/edit
-        </p>
-      </div>
-
-      <div className="form-group">
-        <label className="form-label" htmlFor="googleClientId">
-          Google クライアントID (OAuth 2.0)
-        </label>
-        <input 
-          id="googleClientId"
-          className="form-input" 
-          type="text" 
-          placeholder="例: 123456789-abc.apps.googleusercontent.com"
-          value={googleClientId}
-          onChange={(e) => setGoogleClientId(e.target.value)}
-        />
-        <p style={{ fontSize: '0.75rem', color: 'var(--text-tertiary)', marginTop: '0.5rem' }}>
-          プライベートなGoogle Docsを安全に読み取るために必要です。
-        </p>
-      </div>
-      
-      {geminiApiKey && !(googleClientId && docId) && (
+      {geminiApiKey && (
         <div style={{ padding: '1rem', backgroundColor: 'var(--success-bg)', color: 'var(--success)', borderRadius: '4px', marginTop: '2rem', display: 'flex', alignItems: 'center', gap: '0.5rem', border: '1px dashed var(--success)' }}>
-          <strong>基本機能の準備完了！</strong> Gemini APIを使った各機能が使えるようになりました。
-        </div>
-      )}
-      
-      {googleClientId && geminiApiKey && docId && (
-        <div style={{ padding: '1rem', backgroundColor: 'var(--success-bg)', color: 'var(--success)', borderRadius: '4px', marginTop: '2rem', display: 'flex', alignItems: 'center', gap: '0.5rem', border: '1px dashed var(--success)' }}>
-          <strong>すべての準備完了！</strong> Google Docs連携（専属AIコーチ）を含むすべての機能が使えるようになりました。
+          <strong>準備完了！</strong> すべての機能が使えるようになりました。
         </div>
       )}
     </div>

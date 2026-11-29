@@ -7,7 +7,6 @@ import Coaching from './components/Coaching';
 import GeminiLive from './components/GeminiLive';
 import CompositionTrainer from './components/CompositionTrainer';
 import FreeTalk from './components/FreeTalk';
-import Teacher from './components/Teacher';
 import PhotoDescription from './components/PhotoDescription';
 import PronunciationTrainer from './components/PronunciationTrainer';
 import ReactMarkdown from 'react-markdown';
@@ -15,12 +14,12 @@ import readmeText from '../README.md?raw';
 import packageJson from '../package.json';
 import { lockVolumeStream } from './utils/audioLocker';
 
-type View = 'settings' | 'shadowing' | 'coaching' | 'gemini_live' | 'composition' | 'freetalk' | 'teacher' | 'photodesc' | 'tuning' | 'help';
+type View = 'settings' | 'shadowing' | 'coaching' | 'gemini_live' | 'composition' | 'freetalk' | 'photodesc' | 'tuning' | 'help';
 
 function App() {
   const getViewFromHash = (): View => {
     const hash = window.location.hash.replace('#', '') as View;
-    const validViews: View[] = ['settings', 'shadowing', 'coaching', 'gemini_live', 'composition', 'freetalk', 'teacher', 'photodesc', 'tuning', 'help'];
+    const validViews: View[] = ['settings', 'shadowing', 'coaching', 'gemini_live', 'composition', 'freetalk', 'photodesc', 'tuning', 'help'];
     if (hash === 'monologue' as any) return 'gemini_live'; // alias for backward comp / aesthetic
     if (hash === 'reflex' as any) return 'composition'; // alias
     return validViews.includes(hash) ? hash : 'settings';
@@ -57,9 +56,7 @@ function App() {
     }
   }, [view]);
   
-  const [googleClientId, setGoogleClientId] = useLocalStorage('uknow_google_client_id', '');
   const [geminiApiKey, setGeminiApiKey] = useLocalStorage('uknow_gemini_api_key', '');
-  const [docId, setDocId] = useLocalStorage('uknow_doc_id', '');
   const [geminiModel, setGeminiModel] = useLocalStorage('uknow_gemini_model', 'gemini-3.5-flash');
   const [geminiVoice, setGeminiVoice] = useLocalStorage('uknow_gemini_voice', 'Aoede');
   const [theme, setTheme] = useLocalStorage('uknow_theme', 'light');
@@ -157,13 +154,6 @@ function App() {
               <Coffee size={20} /> AI英会話(フリートーク)
             </button>
             <button
-              className={`btn menu-btn ${view === 'teacher' ? 'btn-primary' : 'btn-secondary'}`}
-              onClick={() => { setView('teacher'); setIsMenuOpen(false); }}
-              disabled={!geminiApiKey}
-            >
-              <GraduationCap size={20} /> 専属AIコーチ
-            </button>
-            <button
               className={`btn menu-btn ${view === 'tuning' ? 'btn-primary' : 'btn-secondary'}`}
               onClick={() => { setView('tuning'); setIsMenuOpen(false); }}
               disabled={!geminiApiKey}
@@ -199,16 +189,12 @@ function App() {
       >
         {view === 'settings' && (
           <SettingsPanel 
-            googleClientId={googleClientId}
-            setGoogleClientId={setGoogleClientId}
             geminiApiKey={geminiApiKey}
             setGeminiApiKey={setGeminiApiKey}
             geminiModel={geminiModel}
             setGeminiModel={setGeminiModel}
             geminiVoice={geminiVoice}
             setGeminiVoice={setGeminiVoice}
-            docId={docId}
-            setDocId={setDocId}
             theme={theme}
             setTheme={setTheme}
           />
@@ -232,16 +218,6 @@ function App() {
         
         {view === 'freetalk' && geminiApiKey && (
           <FreeTalk geminiApiKey={geminiApiKey} geminiModel={geminiModel} geminiVoice={geminiVoice} />
-        )}
-
-        {view === 'teacher' && geminiApiKey && (
-          <Teacher
-            googleClientId={googleClientId}
-            geminiApiKey={geminiApiKey}
-            geminiModel={geminiModel}
-            geminiVoice={geminiVoice}
-            docId={docId}
-          />
         )}
 
         {view === 'photodesc' && geminiApiKey && (
