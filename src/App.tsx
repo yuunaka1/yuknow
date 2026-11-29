@@ -2,8 +2,6 @@ import React, { useState } from 'react';
 import { Settings, BrainCircuit, Headphones, HelpCircle, MessageSquare, Zap, GraduationCap, Coffee, Camera, Volume2, Menu, X } from 'lucide-react';
 import { useLocalStorage } from './hooks/useLocalStorage';
 import SettingsPanel from './components/SettingsPanel';
-import Dashboard from './components/Dashboard';
-import Quiz from './components/Quiz';
 import ShadowingPlayer from './components/ShadowingPlayer';
 import Coaching from './components/Coaching';
 import GeminiLive from './components/GeminiLive';
@@ -17,12 +15,12 @@ import readmeText from '../README.md?raw';
 import packageJson from '../package.json';
 import { lockVolumeStream } from './utils/audioLocker';
 
-type View = 'dashboard' | 'settings' | 'quiz' | 'shadowing' | 'coaching' | 'gemini_live' | 'composition' | 'freetalk' | 'teacher' | 'photodesc' | 'tuning' | 'help';
+type View = 'settings' | 'shadowing' | 'coaching' | 'gemini_live' | 'composition' | 'freetalk' | 'teacher' | 'photodesc' | 'tuning' | 'help';
 
 function App() {
   const getViewFromHash = (): View => {
     const hash = window.location.hash.replace('#', '') as View;
-    const validViews: View[] = ['dashboard', 'settings', 'quiz', 'shadowing', 'coaching', 'gemini_live', 'composition', 'freetalk', 'teacher', 'photodesc', 'tuning', 'help'];
+    const validViews: View[] = ['settings', 'shadowing', 'coaching', 'gemini_live', 'composition', 'freetalk', 'teacher', 'photodesc', 'tuning', 'help'];
     if (hash === 'monologue' as any) return 'gemini_live'; // alias for backward comp / aesthetic
     if (hash === 'reflex' as any) return 'composition'; // alias
     return validViews.includes(hash) ? hash : 'settings';
@@ -76,14 +74,11 @@ function App() {
     }
   }, [theme]);
   
-  const isFlashcardConfigured = googleClientId && geminiApiKey && docId;
   const isShadowingConfigured = !!geminiApiKey;
   
   React.useEffect(() => {
     if (!window.location.hash || window.location.hash === '#settings') {
-      if (isFlashcardConfigured && view === 'settings') {
-        setView('dashboard');
-      } else if (isShadowingConfigured && !isFlashcardConfigured && view === 'settings') {
+      if (isShadowingConfigured && view === 'settings') {
         setView('shadowing');
       }
     }
@@ -183,13 +178,6 @@ function App() {
               <Camera size={20} /> 写真描写
             </button>
             <button
-              className={`btn menu-btn ${view === 'dashboard' ? 'btn-primary' : 'btn-secondary'}`}
-              onClick={() => { setView('dashboard'); setIsMenuOpen(false); }}
-              disabled={!isFlashcardConfigured}
-            >
-              <BrainCircuit size={20} /> フラッシュカード
-            </button>
-            <button
               className={`btn menu-btn ${view === 'settings' ? 'btn-primary' : 'btn-secondary'}`}
               onClick={() => { setView('settings'); setIsMenuOpen(false); }}
             >
@@ -224,20 +212,6 @@ function App() {
             theme={theme}
             setTheme={setTheme}
           />
-        )}
-        
-        {view === 'dashboard' && isFlashcardConfigured && (
-          <Dashboard
-            googleClientId={googleClientId}
-            geminiApiKey={geminiApiKey}
-            geminiModel={geminiModel}
-            docId={docId}
-            onStartQuiz={() => setView('quiz')}
-          />
-        )}
-
-        {view === 'quiz' && (
-          <Quiz onComplete={() => setView('dashboard')} />
         )}
 
         {view === 'shadowing' && isShadowingConfigured && (

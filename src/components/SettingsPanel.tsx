@@ -257,15 +257,15 @@ export default function SettingsPanel({
         </p>
       </div>
       
-      {geminiApiKey && !googleClientId && (
+      {geminiApiKey && !(googleClientId && docId) && (
         <div style={{ padding: '1rem', backgroundColor: 'var(--success-bg)', color: 'var(--success)', borderRadius: '4px', marginTop: '2rem', display: 'flex', alignItems: 'center', gap: '0.5rem', border: '1px dashed var(--success)' }}>
-          <strong>シャドーイングの準備完了！</strong> シャドーイング機能が使えるようになりました。
+          <strong>基本機能の準備完了！</strong> Gemini APIを使った各機能が使えるようになりました。
         </div>
       )}
       
       {googleClientId && geminiApiKey && docId && (
         <div style={{ padding: '1rem', backgroundColor: 'var(--success-bg)', color: 'var(--success)', borderRadius: '4px', marginTop: '2rem', display: 'flex', alignItems: 'center', gap: '0.5rem', border: '1px dashed var(--success)' }}>
-          <strong>すべての準備完了！</strong> フラッシュカードとシャドーイングの両方が使えるようになりました。
+          <strong>すべての準備完了！</strong> Google Docs連携（専属AIコーチ）を含むすべての機能が使えるようになりました。
         </div>
       )}
     </div>
