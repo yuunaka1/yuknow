@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Settings, BrainCircuit, Headphones, HelpCircle, MessageSquare, Zap, GraduationCap, Mic, Coffee, Camera, Volume2, Menu, X } from 'lucide-react';
+import { Settings, BrainCircuit, Headphones, HelpCircle, MessageSquare, Zap, GraduationCap, Coffee, Camera, Volume2, Menu, X } from 'lucide-react';
 import { useLocalStorage } from './hooks/useLocalStorage';
 import SettingsPanel from './components/SettingsPanel';
 import Dashboard from './components/Dashboard';
@@ -8,7 +8,6 @@ import ShadowingPlayer from './components/ShadowingPlayer';
 import Coaching from './components/Coaching';
 import GeminiLive from './components/GeminiLive';
 import CompositionTrainer from './components/CompositionTrainer';
-import GoTanakaKei from './components/GoTanakaKei';
 import FreeTalk from './components/FreeTalk';
 import Teacher from './components/Teacher';
 import PhotoDescription from './components/PhotoDescription';
@@ -18,12 +17,12 @@ import readmeText from '../README.md?raw';
 import packageJson from '../package.json';
 import { lockVolumeStream } from './utils/audioLocker';
 
-type View = 'dashboard' | 'settings' | 'quiz' | 'shadowing' | 'coaching' | 'gemini_live' | 'composition' | 'gotanakakei' | 'freetalk' | 'teacher' | 'photodesc' | 'tuning' | 'help';
+type View = 'dashboard' | 'settings' | 'quiz' | 'shadowing' | 'coaching' | 'gemini_live' | 'composition' | 'freetalk' | 'teacher' | 'photodesc' | 'tuning' | 'help';
 
 function App() {
   const getViewFromHash = (): View => {
     const hash = window.location.hash.replace('#', '') as View;
-    const validViews: View[] = ['dashboard', 'settings', 'quiz', 'shadowing', 'coaching', 'gemini_live', 'composition', 'gotanakakei', 'freetalk', 'teacher', 'photodesc', 'tuning', 'help'];
+    const validViews: View[] = ['dashboard', 'settings', 'quiz', 'shadowing', 'coaching', 'gemini_live', 'composition', 'freetalk', 'teacher', 'photodesc', 'tuning', 'help'];
     if (hash === 'monologue' as any) return 'gemini_live'; // alias for backward comp / aesthetic
     if (hash === 'reflex' as any) return 'composition'; // alias
     return validViews.includes(hash) ? hash : 'settings';
@@ -156,13 +155,6 @@ function App() {
               <GraduationCap size={20} /> 瞬間英作文
             </button>
             <button
-              className={`btn menu-btn ${view === 'gotanakakei' ? 'btn-primary' : 'btn-secondary'}`}
-              onClick={() => { setView('gotanakakei'); setIsMenuOpen(false); }}
-              disabled={!geminiApiKey}
-            >
-              <Mic size={20} /> 田中渓メソッド
-            </button>
-            <button
               className={`btn menu-btn ${view === 'freetalk' ? 'btn-primary' : 'btn-secondary'}`}
               onClick={() => { setView('freetalk'); setIsMenuOpen(false); }}
               disabled={!geminiApiKey}
@@ -262,10 +254,6 @@ function App() {
         
         {view === 'composition' && geminiApiKey && (
           <CompositionTrainer geminiApiKey={geminiApiKey} geminiModel={geminiModel} geminiVoice={geminiVoice} />
-        )}
-        
-        {view === 'gotanakakei' && geminiApiKey && (
-          <GoTanakaKei geminiApiKey={geminiApiKey} geminiModel={geminiModel} geminiVoice={geminiVoice} />
         )}
         
         {view === 'freetalk' && geminiApiKey && (
