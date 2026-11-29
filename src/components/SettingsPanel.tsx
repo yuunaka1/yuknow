@@ -219,7 +219,7 @@ export default function SettingsPanel({
           <p style={{ color: 'var(--error)', fontSize: '0.75rem', marginTop: '0.5rem', marginInline: 0 }}>{sampleError}</p>
         )}
         <p style={{ fontSize: '0.75rem', color: 'var(--text-tertiary)', marginTop: '0.5rem' }}>
-          Gemini Liveモード (独り言スピーチ、瞬間英作文、田中渓メソッド) で使用する音声を選択してください。
+          Gemini Liveモード (独り言スピーチ、瞬間英作文など) で使用する音声を選択してください。
         </p>
       </div>
 
